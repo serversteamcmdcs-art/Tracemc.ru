@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Server Monitoring - Вход</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo"> TraceMC</a>
+            <ul>
+                <li><a href="/"> Главная</a></li>
+                <li><a href="/login" class="active"> Войти</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="auth-container">
+            <h2> Вход в Аккаунт</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email"> Email</label>
+                    <input type="email" id="email" name="email" required placeholder="Введите ваш email">
+                </div>
+                <div class="form-group">
+                    <label for="password"> Пароль</label>
+                    <input type="password" id="password" name="password" required placeholder="Введите ваш пароль">
+                </div>
+                <button type="submit" class="auth-btn">🚀 Войти</button>
+            </form>
+        </div>
+    </main>
+
+
+
+    <script src="/js/auth-admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "name": "mc-monitoring",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "node unified-server.js",
+    "dev": "nodemon unified-server.js",
+    "unified": "node unified-server.js",
+    "unified-test": "node unified-server.js --test",
+    "test-server": "node test-server.js",
+    "direct": "node direct-server.js",
+    "simple": "node simple-server.js",
+    "proxy": "node proxy.js",
+    "test-api": "node test-api.js",
+    "test-player": "node test-player-check.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "certbot": "^5.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.0.2",
+    "selfsigned": "^5.5.0",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

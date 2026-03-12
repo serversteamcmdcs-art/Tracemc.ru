@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Server Monitoring - Админ панель</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo"> TraceMC</div>
+            <ul>
+                <li><a href="/"> Главная</a></li>
+                <li><a href="/new.html">⭐ Новые сервера</a></li>
+                <li><a href="/admin-panel.html" class="active"> Админ Панель</a></li>
+                <li><a href="#" id="logout-btn"> Выйти</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="admin-panel">
+            <h2> Административная Панель</h2>
+
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="servers"> Управление Серверами</button>
+                <button class="admin-tab" data-tab="users"> Управление Пользователями</button>
+                <button class="admin-tab" data-tab="settings"> Настройки</button>
+            </div>
+
+            <div class="admin-content">
+                <!-- Servers Management -->
+                <div id="servers-tab" class="admin-tab-content active">
+                    <h3>🎮 Управление Серверами</h3>
+                    <div class="admin-actions">
+                        <button id="refresh-servers" class="btn secondary"> Обновить Список</button>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Название</th>
+                                <th>IP адрес</th>
+                                <th>Рейтинг</th>
+                                <th>Дата создания</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="servers-table-body">
+                            <!-- Сервера будут загружены через JavaScript -->
+                            <tr>
+                                <td colspan="6" class="loading"> Загрузка серверов, пожалуйста подождите...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Users Management -->
+                <div id="users-tab" class="admin-tab-content">
+                    <h3>👥 Управление Пользователями</h3>
+                    <div class="admin-actions">
+                        <button id="add-user" class="btn primary">➕ Добавить Пользователя</button>
+                        <button id="refresh-users" class="btn secondary">🔄 Обновить Список</button>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Email</th>
+                                <th>Роль</th>
+                                <th>Дата регистрации</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <!-- Пользователи будут загружены через JavaScript -->
+                            <tr>
+                                <td colspan="5" class="loading">⏳ Загрузка пользователей, пожалуйста подождите...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Email</th>
+                                <th>Роль</th>
+                                <th>Дата регистрации</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <!-- Пользователи будут загружены через JavaScript -->
+                            <tr>
+                                <td colspan="5" class="loading"> Загрузка пользователей, пожалуйста подождите...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Settings -->
+                <div id="settings-tab" class="admin-tab-content">
+                    <h3> Настройки Системы</h3>
+                    <div class="admin-settings">
+                        <div class="form-group">
+                            <label for="site-title"> Название сайта</label>
+                            <input type="text" id="site-title" value="Minecraft Server Monitoring">
+                        </div>
+                        <div class="form-group">
+                            <label for="max-servers-per-page"> Серверов на странице</label>
+                            <input type="number" id="max-servers-per-page" value="20">
+                        </div>
+                        <button id="save-settings" class="btn primary"> Сохранить настройки</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- User Modal -->
+    <div id="user-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modal-title">Добавить Пользователя</h3>
+            <form id="user-form">
+                <input type="hidden" id="user-id">
+                <div class="form-group">
+                    <label for="user-email">Email:</label>
+                    <input type="email" id="user-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-role">Роль:</label>
+                    <select id="user-role" required>
+                        <option value="user">Пользователь</option>
+                        <option value="admin">Администратор</option>
+                    </select>
+                </div>
+                <div class="form-group" id="password-group">
+                    <label for="user-password">Пароль:</label>
+                    <input type="password" id="user-password" required>
+                    <small id="password-hint">Оставьте пустым для смены пароля</small>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn primary">Сохранить</button>
+                    <button type="button" class="btn secondary" onclick="closeUserModal()">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="/"> Главная</a>
+            <a href="/new.html"> Новые сервера</a>
+            <a href="/admin-login.html"> Войти</a>
+            <a href="/admin-register.html"> Регистрация</a>
+            <a href="/admin-panel.html"> Админка</a>
+        </div>
+        <div class="social-links">
+            <a href="#" title="Discord">💬</a>
+            <a href="#" title="YouTube">📺</a>
+            <a href="#" title="GitHub">💻</a>
+        </div>
+        <p>© 2026 Minecraft Server Monitoring. Все права защищены.</p>
+        <p>Сделано с ❤️ для Minecraft сообщества</p>
+    </footer>
+
+    <script src="/js/admin.js"></script>
+</body>
+</html>

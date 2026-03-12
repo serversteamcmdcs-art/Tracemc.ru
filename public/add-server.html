@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Server Monitoring - Добавить сервер</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo"> TraceMC</a>
+            <ul>
+                <li><a href="/"> Главная</a></li>
+                <li><a href="/new.html"> Новые сервера</a></li>
+                <li><a href="/login"> Войти</a></li>
+                <li><a href="/register"> Регистрация</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="auth-container">
+            <h2> Добавить Сервер</h2>
+            <form id="add-server-form">
+                <div class="form-group">
+                    <label for="name"> Название сервера</label>
+                    <input type="text" id="name" name="name" required placeholder="Например: My Awesome Server">
+                </div>
+                <div class="form-group">
+                    <label for="description"> Описание</label>
+                    <textarea id="description" name="description" rows="4" placeholder="Опишите ваш сервер: режим игры, особенности, правила..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="domain"> Домен</label>
+                    <input type="text" id="domain" name="domain" placeholder="например: play.example.com">
+                    <small>Опционально. Если указан, будет использоваться вместо IP</small>
+                </div>
+                <div class="form-group">
+                    <label for="ip_address"> IP адрес</label>
+                    <input type="text" id="ip_address" name="ip_address" placeholder="например: 192.168.1.1:25565">
+                </div>
+                <div class="form-group">
+                    <label for="version"> Версия сервера</label>
+                    <select id="version" name="version" required>
+                        <option value="">Выберите версию</option>
+                        <option value="1.21.4">1.21.4</option>
+                        <option value="1.21.3">1.21.3</option>
+                        <option value="1.21.1">1.21.1</option>
+                        <option value="1.21">1.21</option>
+                        <option value="1.20.6">1.20.6</option>
+                        <option value="1.20.4">1.20.4</option>
+                        <option value="1.20.2">1.20.2</option>
+                        <option value="1.20.1">1.20.1</option>
+                        <option value="1.19.4">1.19.4</option>
+                        <option value="1.19.2">1.19.2</option>
+                        <option value="1.18.2">1.18.2</option>
+                        <option value="1.17.1">1.17.1</option>
+                        <option value="1.16.5">1.16.5</option>
+                        <option value="1.15.2">1.15.2</option>
+                        <option value="1.14.4">1.14.4</option>
+                        <option value="1.13.2">1.13.2</option>
+                        <option value="1.12.2">1.12.2</option>
+                        <option value="1.11.2">1.11.2</option>
+                        <option value="1.10.2">1.10.2</option>
+                        <option value="1.9.4">1.9.4</option>
+                        <option value="1.8.8">1.8.8</option>
+                        <option value="Other">Другое</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="boost_type"> Тип буста (опционально)</label>
+                    <select id="boost_type" name="boost_type">
+                        <option value="">Без буста</option>
+                        <option value="premium">Премиум (500 руб/мес)</option>
+                        <option value="vip">VIP (1000 руб/мес)</option>
+                        <option value="top_position">ТОП позиция (2000 руб/мес)</option>
+                        <option value="extra_slots">Дополнительные слоты (300 руб/мес)</option>
+                        <option value="special_tag">Специальный тег (150 руб/мес)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="boost_type"> Тип буста (опционально)</label>
+                    <select id="boost_type" name="boost_type">
+                        <option value="">Без буста</option>
+                        <option value="premium">Премиум (500 руб/мес)</option>
+                        <option value="vip">VIP (1000 руб/мес)</option>
+                        <option value="top_position">ТОП позиция (2000 руб/мес)</option>
+                        <option value="extra_slots">Дополнительные слоты (300 руб/мес)</option>
+                        <option value="special_tag">Специальный тег (150 руб/мес)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label> Баннер сервера (480x60px)</label>
+                    <div class="banner-upload-section">
+                        <div class="upload-option">
+                            <input type="file" id="banner_file" name="banner_file" accept="image/*" style="display: none;">
+                            <button type="button" class="upload-btn" onclick="document.getElementById('banner_file').click()">
+                                📁 Загрузить баннер
+                            </button>
+                            <div id="file-preview" class="file-preview" style="display: none;">
+                                <img id="preview-image" src="" alt="Preview" style="max-width: 100%; max-height: 60px; border: 1px solid #ddd; border-radius: 4px;">
+                                <button type="button" class="remove-btn" onclick="removeBanner()">✕</button>
+                            </div>
+                        </div>
+                        <div class="url-option">
+                            <label for="banner_url">или URL баннера:</label>
+                            <input type="url" id="banner_url" name="banner_url" placeholder="https://example.com/banner.png">
+                        </div>
+                    <small>Опционально. Рекомендуемый размер: 480x60 пикселей. Поддерживаются форматы: JPG, PNG, GIF</small>
+                </div>
+                <button type="submit" class="auth-btn"> Добавить Сервер</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="/"> Главная</a>
+            <a href="/new.html"> Новые сервера</a>
+            <a href="/login"> Войти</a>
+            <a href="/register"> Регистрация</a>
+        </div>
+        <div class="social-links">
+            <a href="#" title="Discord">💬</a>
+            <a href="#" title="YouTube">📺</a>
+            <a href="#" title="GitHub">💻</a>
+        </div>
+        <p>© 2026 Minecraft Server Monitoring. Все права защищены.</p>
+        <p>Сделано с ❤️ для Minecraft сообщества</p>
+    </footer>
+
+    <script src="/js/add-server.js"></script>
+</body>
+</html>

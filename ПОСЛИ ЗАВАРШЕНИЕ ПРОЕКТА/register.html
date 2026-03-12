@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Server Monitoring - Регистрация</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo"> TraceMC</a>
+            <ul>
+                <li><a href="/"> Главная</a></li>
+                <li><a href="/new.html"> Новые сервера</a></li>
+                <li><a href="/login.html"> Войти</a></li>
+                <li><a href="/register.html" class="active"> Регистрация</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="auth-container">
+            <h2> Создание Аккаунта</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="email"> Email</label>
+                    <input type="email" id="email" name="email" required placeholder="Введите ваш email">
+                </div>
+                <div class="form-group">
+                    <label for="password"> Пароль</label>
+                    <input type="password" id="password" name="password" required minlength="6" placeholder="Минимум 6 символов">
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password"> Подтвердите пароль</label>
+                    <input type="password" id="confirm-password" name="confirm-password" required minlength="6" placeholder="Повторите пароль">
+                </div>
+                <button type="submit" class="auth-btn"> Зарегистрироваться</button>
+            </form>
+            <div class="auth-footer">
+                Уже есть аккаунт? <a href="/login.html"> Войти</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="/"> Главная</a>
+            <a href="/new.html"> Новые сервера</a>
+            <a href="/login.html"> Войти</a>
+            <a href="/register.html"> Регистрация</a>
+        </div>
+        <div class="social-links">
+            <a href="#" title="Discord">💬</a>
+            <a href="#" title="YouTube">📺</a>
+            <a href="#" title="GitHub">💻</a>
+        </div>
+        <p>© 2026 Minecraft Server Monitoring. Все права защищены.</p>
+        <p>Сделано с ❤️ для Minecraft сообщества</p>
+    </footer>
+
+    <script src="/js/auth.js"></script>
+</body>
+</html>

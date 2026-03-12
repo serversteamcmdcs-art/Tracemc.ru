@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Server Monitoring - Информация о сервере</title>
+    <link rel="stylesheet" href="/css/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header>
+        <nav>
+            <a href="/" class="logo"> TraceMC</a>
+            <ul>
+                <li><a href="/" class="active"> Главная</a></li>
+                <li><a href="/new"> Новые сервера</a></li>
+                <li><a href="/login"> Войти</a></li>
+                <li><a href="/register"> Регистрация</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="server-detail">
+            <div id="server-info">
+                <!-- Информация о сервере будет загружена через JavaScript -->
+                <div class="loading"> Загрузка информации о сервере, пожалуйста подождите...</div>
+                
+            </div>
+
+            <div id="server-stats">
+                <div class="server-banner">
+                    <img id="banner-image" src="/banners/default-banner.svg" alt="Баннер сервера" style="width: 480px; height: 60px;" onerror="this.src='/images/placeholder-banner.svg'">
+                </div>
+
+                <div class="server-actions">
+                    <button id="copy-ip" class="btn primary"> Копировать IP</button>
+                    <button id="refresh-status" class="btn secondary"> Обновить статус</button>
+                    <div class="rating-actions">
+                        <button id="like-btn" class="btn like-btn"> Лайк</button>
+                        <button id="dislike-btn" class="btn dislike-btn"> Дизлайк</button>
+                        <button id="gold-like-btn" class="btn gold-like-btn"> Золотой лайк</button>
+                    </div>
+                </div>
+                
+                <div class="server-version-info">
+                    <h3>Версия сервера</h3>
+                    <div id="server-version" class="version-display">Загрузка...</div>
+                </div>
+
+                <!-- Add Chart.js library -->
+                <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+                <div class="server-stats-section">
+                    <div class="server-online">
+                        <h3> Онлайн Сервера</h3>
+                        <div class="current-online">
+                            <span id="current-players">0</span> игроков онлайн
+                        </div>
+                        <canvas id="online-chart" width="400" height="200"></canvas>
+                    </div>
+                    
+                    <div class="server-activity">
+                        <h3> Активность за неделю</h3>
+                        <canvas id="activity-chart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="/"> Главная</a>
+            <a href="/new"> Новые сервера</a>
+            <a href="/login"> Войти</a>
+            <a href="/register"> Регистрация</a>
+        </div>
+        <div class="social-links">
+            <a href="#" title="Discord">💬</a>
+            <a href="#" title="Twitter">🐦</a>
+            <a href="#" title="YouTube">📺</a>
+            <a href="#" title="GitHub">💻</a>
+        </div>
+        <p>© 2026 Minecraft Server Monitoring. Все права защищены.</p>
+        <p>Сделано с ❤️ для Minecraft сообщества</p>
+    </footer>
+
+    <script src="/js/server-detail.js"></script>
+    
+</body>
+</html>
